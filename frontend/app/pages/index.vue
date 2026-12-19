@@ -19,11 +19,14 @@
 <template>
   <!-- refresh the app -->
   <PWARefresh></PWARefresh>
-
-  <v-card class="gap" :color="note.colour" v-for="note in recentNotes" :to="`/note/${note.id}`">
-   <v-card-title>{{ note.title }}</v-card-title>
-   <v-card-subtitle ><v-chip class="chipgap" variant="flat" color="white" v-if="note.tags" v-for="tag of note.tags.split(',')">{{ tag }}</v-chip></v-card-subtitle>
-   <v-card-text>{{ timeAgo.format(new Date(parseInt(note.lastEdited)), 'mini') }}</v-card-text>
-  </v-card>
+  <v-row>
+    <v-col cols="12" xs="12" sm="6" lg="3" xl="2" v-for="note in recentNotes" :key="note.id">
+      <v-card class="gap" :color="note.colour" :to="`/note/${note.id}`">
+      <v-card-title>{{ note.title }}</v-card-title>
+      <v-card-subtitle ><v-chip class="chipgap" variant="flat" color="white" v-if="note.tags" v-for="tag of note.tags.split(',')">{{ tag }}</v-chip></v-card-subtitle>
+      <v-card-text>{{ timeAgo.format(new Date(parseInt(note.lastEdited)), 'mini') }}</v-card-text>
+      </v-card>
+    </v-col>
+  </v-row>
 
 </template>
